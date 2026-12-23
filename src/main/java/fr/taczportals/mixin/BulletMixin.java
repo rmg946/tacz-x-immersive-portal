@@ -5,6 +5,7 @@ import com.tacz.guns.util.EntityUtil;
 import com.tacz.guns.util.block.BlockRayTrace;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import qouteall.imm_ptl.core.IPGlobal;
-import qouteall.imm_ptl.core.McHelper;
 import qouteall.imm_ptl.core.portal.Portal;
 
 @Mixin(EntityKineticBullet.class)
@@ -36,7 +36,7 @@ public abstract class BulletMixin {
             Portal portal = null;
             Vec3 hit = null;
             // shortcut: portails de plus de 16 blocs peut-être ignorés, augmenter la marge si besoin.
-            for (Portal p : McHelper.getEntitiesNearby(level, start, Portal.class, motion.length() + 8)) {
+            for (Portal p : level.getEntitiesOfClass(Portal.class, new AABB(start, end).inflate(8))) {
                 Vec3 h = p.canTeleportEntity(bullet) ? p.rayTrace(start, end) : null;
                 if (h != null && (hit == null || start.distanceToSqr(h) < start.distanceToSqr(hit))) {
                     portal = p;
