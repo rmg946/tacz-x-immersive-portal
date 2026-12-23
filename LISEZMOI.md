@@ -17,3 +17,4 @@ Requis en jeu : TACZ, Immersive Portals for Forge. Portal Gun est facultatif (se
 - Portail du Nether : la balle touche un mob de l'autre côté.
 - Portails face à face : pas de blocage du serveur.
 - Portail de portal gun non lié : la balle tape le mur.
+- Recharger en restant devant ou dans un portail : le rechargement se termine.
