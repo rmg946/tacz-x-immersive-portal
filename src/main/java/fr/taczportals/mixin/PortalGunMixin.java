@@ -17,7 +17,8 @@ import qouteall.imm_ptl.core.portal.PortalUtils;
 
 // @Pseudo : Portal Gun reste facultatif.
 @Pseudo
-@Mixin(targets = "tk.meowmc.portalgun.items.PortalGunItem", remap = false)
+// Premier nom : Portal Gun Forge. Second : Portal Gun Fabric.
+@Mixin(targets = {"tk.meowmc.portalgun.items.PortalGunItem", "portalgun.items.PortalGunItem"}, remap = false)
 public class PortalGunMixin {
     // Le Portal Gun vise exprès à travers les portails : on refuse le tir si un portail est avant le mur.
     @Inject(method = "interact", at = @At("HEAD"), cancellable = true)

@@ -1,0 +1,43 @@
+plugins { id 'fabric-loom' version '1.11-SNAPSHOT' }
+
+version = '1.0.0'
+base { archivesName = 'taczportals-fabric-1.20.1' }
+
+// TACZ Refabricated et Immersive Portals sont téléchargés depuis Modrinth.
+// Immersive Portals range ses classes dans des jars internes : on les extrait.
+def libsDir = file('libs')
+if (!libsDir.exists()) {
+    libsDir.mkdirs()
+    [
+        'https://cdn.modrinth.com/data/1j76DVHU/versions/LlLnMHGP/tacz-refabricated-1.0.2-forge1.2.0-hotfix2%2Bmc1.20.1.jar',
+        'https://cdn.modrinth.com/data/zJpHMkdD/versions/155jtqJi/immersive-portals-3.3.9-mc1.20.1-fabric.jar'
+    ].each { link ->
+        def target = new File(libsDir, link.tokenize('/').last())
+        new URL(link).withInputStream { input -> target.withOutputStream { it << input } }
+        copy {
+            from zipTree(target)
+            include 'META-INF/jars/*.jar'
+            eachFile { path = name }
+            includeEmptyDirs = false
+            into libsDir
+        }
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.17.2'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.92.6+1.20.1'
+    modCompileOnly fileTree(dir: 'libs', include: '*.jar')
+}
+
+// Code commun avec Forge, moins les fichiers propres à Forge.
+sourceSets.main.java {
+    srcDir '../src/main/java'
+    exclude 'fr/taczportals/TaczPortals.java', '**/PortalMixin.java', '**/TaczTravelMixin.java'
+}
+
+loom { mixin { defaultRefmapName = 'taczportals.refmap.json' } }
+
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
