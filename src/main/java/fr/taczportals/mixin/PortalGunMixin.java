@@ -32,6 +32,8 @@ public class PortalGunMixin {
                 start, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
         if (block.getType() == HitResult.Type.MISS
                 || start.distanceToSqr(portalHit.get().getSecond()) < start.distanceToSqr(block.getLocation())) {
+            // Même cooldown que le Portal Gun (4 ticks) : le tir refusé se voit dans la barre d’action.
+            player.getCooldowns().addCooldown(player.getItemInHand(hand).getItem(), 4);
             cir.setReturnValue(false);
         }
     }
