@@ -7,8 +7,6 @@ modId="taczportals"
 version="1.0.0"
 displayName="TACZ x Portals"
 description="Les balles TACZ traversent les portails."
-# Mod serveur : les joueurs n’ont pas besoin de l’installer.
-displayTest="IGNORE_SERVER_VERSION"
 
 [[dependencies.taczportals]]
 modId="tacz"
