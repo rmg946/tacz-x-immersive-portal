@@ -4,6 +4,6 @@
   "package": "fr.taczportals.mixin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "taczportals.refmap.json",
-  "mixins": ["BulletMixin", "TeleportManagerMixin", "PortalMixin", "TaczTravelMixin"],
+  "mixins": ["BulletMixin", "TeleportManagerMixin", "PortalMixin", "TaczTravelMixin", "PortalGunMixin"],
   "injectors": { "defaultRequire": 1 }
 }
